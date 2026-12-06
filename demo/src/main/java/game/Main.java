@@ -117,10 +117,13 @@ public class Main {
             setup();
             loadLuaFile("config_boardSetup");
             placePlayers();
+            globals.get("update").call();
             validateBoard();
             mainFrame.pack();
             mainFrame.setLocationRelativeTo(null);
             mainFrame.setVisible(true);
+            mainFrame.inputSetup();
+            mainFrame.toggleFullscreen(true);
         });
         startLuaWatcher(watcher);
     }
@@ -171,7 +174,7 @@ public class Main {
                 boardSize_y = gameSetup.get("boardSize_y").toint();
             } 
             if (!gameSetup.get("boardSize_x").isnil()) {
-                boardSize_y = gameSetup.get("boardSize_x").toint();
+                boardSize_x = gameSetup.get("boardSize_x").toint();
             }
             if (!gameSetup.get("startTile").isnil()) {
                 startTileName = gameSetup.get("startTile").tojstring();
@@ -314,12 +317,12 @@ public class Main {
         return key.reset();
     }
 
-    public static BoardTile getTileByPos(int pos) {
+    public static BoardTile getTileByPos(int pos) {  // Only works for Board Tiles
         GamePanel board = mainFrame.getGamePanel();
         return board.getTileByPos(pos);
     }
 
-    public static BoardTile getTileByName(String name) {
+    public static BoardTile getTileByName(String name) {  // Only works for Board Tiles
         GamePanel board = mainFrame.getGamePanel();
         return board.getTileByName(name);
     }

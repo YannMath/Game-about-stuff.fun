@@ -3,7 +3,7 @@ board:clearBoard()
 local busStops = {}
 local overviewTiles = {}
 
-local function update()
+function update()
     local players = getAllPlayers()
 
     for i = 0, math.min(players:size(), 4) - 1 do
@@ -16,7 +16,7 @@ local function update()
         end
     end
 
-    local nextPlayerTileJava = getTileByID(7)
+    local nextPlayerTileJava = getTileByID(30)
 
     if nextPlayerTileJava ~= nil then
         nextPlayerTileJava:setColor(currentPlayer():getColor())
@@ -94,7 +94,7 @@ local startTile = {
 }
 
 local techUniEntTile = {
-    pos = 8,
+    pos = 16,
     text = "Technische Universität Entenhausen",
     price = 800,
     rent = 80,
@@ -109,7 +109,7 @@ local techUniEntTile = {
 }
 
 local busStop1 = {
-    pos = 2,
+    pos = 4,
     text = "Bushaltestelle",
     price = 150,
     imageLink = "bus_stop.jpeg",
@@ -124,7 +124,7 @@ local busStop1 = {
 }
 
 local busStop2 = {
-    pos = 6,
+    pos = 12,
     text = "Bushaltestelle",
     price = 150,
     imageLink = "bus_stop.jpeg",
@@ -139,7 +139,7 @@ local busStop2 = {
 }
 
 local busStop3 = {
-    pos = 10,
+    pos = 20,
     text = "Bushaltestelle",
     price = 150,
     imageLink = "bus_stop.jpeg",
@@ -154,7 +154,7 @@ local busStop3 = {
 }
 
 local busStop4 = {
-    pos = 14,
+    pos = 28,
     text = "Bushaltestelle",
     price = 150,
     imageLink = "bus_stop.jpeg",
@@ -200,17 +200,29 @@ local nextPlayerTile = {
 local blumenstrasse1 = createBlumenstrasse("Blumenstrasse", 1)
 local blumenstrasse2 = createBlumenstrasse("Blumenstrasse", 2)
 local blumenstrasse3 = createBlumenstrasse("Blumenstrasse", 3)
-local blumenstrasse4 = createBlumenstrasse("Blumenstrasse", 4)
 local blumenstrasse5 = createBlumenstrasse("Blumenstrasse", 5)
 local blumenstrasse6 = createBlumenstrasse("Blumenstrasse", 6)
 local blumenstrasse7 = createBlumenstrasse("Blumenstrasse", 7)
+local blumenstrasse8 = createBlumenstrasse("Blumenstrasse", 8)
 local blumenstrasse9 = createBlumenstrasse("Blumenstrasse", 9)
 local blumenstrasse10= createBlumenstrasse("Blumenstrasse", 10)
 local blumenstrasse11= createBlumenstrasse("Blumenstrasse", 11)
-local blumenstrasse12= createBlumenstrasse("Blumenstrasse", 12)
 local blumenstrasse13= createBlumenstrasse("Blumenstrasse", 13)
 local blumenstrasse14= createBlumenstrasse("Blumenstrasse", 14)
 local blumenstrasse15= createBlumenstrasse("Blumenstrasse", 15)
+local blumenstrasse17 = createBlumenstrasse("Blumenstrasse", 17)
+local blumenstrasse18 = createBlumenstrasse("Blumenstrasse", 18)
+local blumenstrasse19 = createBlumenstrasse("Blumenstrasse", 19)
+local blumenstrasse21 = createBlumenstrasse("Blumenstrasse", 21)
+local blumenstrasse22 = createBlumenstrasse("Blumenstrasse", 22)
+local blumenstrasse23 = createBlumenstrasse("Blumenstrasse", 23)
+local blumenstrasse24 = createBlumenstrasse("Blumenstrasse", 24)
+local blumenstrasse25= createBlumenstrasse("Blumenstrasse", 25)
+local blumenstrasse26= createBlumenstrasse("Blumenstrasse", 26)
+local blumenstrasse27= createBlumenstrasse("Blumenstrasse", 27)
+local blumenstrasse29= createBlumenstrasse("Blumenstrasse", 29)
+local blumenstrasse30= createBlumenstrasse("Blumenstrasse", 30)
+local blumenstrasse31= createBlumenstrasse("Blumenstrasse", 31)
 
 local player1OverviewTile = createPlayerOverviewTile()
 local player2OverviewTile = createPlayerOverviewTile()
@@ -219,39 +231,62 @@ local player4OverviewTile = createPlayerOverviewTile()
 
 local boardLayout = {}
 busStops = {busStop1, busStop2, busStop3, busStop4}
-overviewTiles = {6, 8, 16, 18} 
+overviewTiles = {31, 32, 49, 50}
 
-for y = 1, 5 do
+for y = 1, 9 do
     boardLayout[y] = {}
-    for x = 1, 5 do
+    for x = 1, 9 do
         boardLayout[y][x] = createEmptySpace()
     end
 end
 
-boardLayout[5][5] = startTile
-boardLayout[5][4] = blumenstrasse1
-boardLayout[5][3] = busStop1
-boardLayout[5][2] = blumenstrasse3
-boardLayout[5][1] = blumenstrasse4
-boardLayout[4][1] = blumenstrasse5
-boardLayout[3][1] = busStop2
-boardLayout[2][1] = blumenstrasse7
+boardLayout[9][9] = startTile
+boardLayout[9][8] = blumenstrasse1
+boardLayout[9][7] = blumenstrasse2
+boardLayout[9][6] = blumenstrasse3
+boardLayout[9][5] = busStop1
+boardLayout[9][4] = blumenstrasse5
+boardLayout[9][3] = blumenstrasse6
+boardLayout[9][2] = blumenstrasse7
+boardLayout[9][1] = blumenstrasse8
+
+-- Left column
+boardLayout[8][1] = blumenstrasse9
+boardLayout[7][1] = blumenstrasse10
+boardLayout[6][1] = blumenstrasse11
+boardLayout[5][1] = busStop2
+boardLayout[4][1] = blumenstrasse13
+boardLayout[3][1] = blumenstrasse14
+boardLayout[2][1] = blumenstrasse15
 boardLayout[1][1] = techUniEntTile
-boardLayout[1][2] = blumenstrasse9
-boardLayout[1][3] = busStop3
-boardLayout[1][4] = blumenstrasse11
-boardLayout[1][5] = blumenstrasse12
-boardLayout[2][5] = blumenstrasse13
-boardLayout[3][5] = busStop4
-boardLayout[4][5] = blumenstrasse15
 
-boardLayout[2][3] = nextPlayerTile
-boardLayout[3][3] = diceTile
-boardLayout[4][3] = buyTile
+-- Top row
+boardLayout[1][2] = blumenstrasse17
+boardLayout[1][3] = blumenstrasse18
+boardLayout[1][4] = blumenstrasse19
+boardLayout[1][5] = busStop3
+boardLayout[1][6] = blumenstrasse21
+boardLayout[1][7] = blumenstrasse22
+boardLayout[1][8] = blumenstrasse23
+boardLayout[1][9] = blumenstrasse24
 
-boardLayout[2][2] = player1OverviewTile
-boardLayout[2][4] = player2OverviewTile
-boardLayout[4][2] = player3OverviewTile
-boardLayout[4][4] = player4OverviewTile
+-- Right column
+boardLayout[2][9] = blumenstrasse25
+boardLayout[3][9] = blumenstrasse26
+boardLayout[4][9] = blumenstrasse27
+boardLayout[5][9] = busStop4
+boardLayout[6][9] = blumenstrasse29
+boardLayout[7][9] = blumenstrasse30
+boardLayout[8][9] = blumenstrasse31
+
+-- Center UI
+boardLayout[4][4] = nextPlayerTile
+boardLayout[5][5] = diceTile
+boardLayout[6][4] = buyTile
+
+boardLayout[4][5] = player1OverviewTile
+boardLayout[4][6] = player2OverviewTile
+boardLayout[6][5] = player3OverviewTile
+boardLayout[6][6] = player4OverviewTile
 
 board:loadBoard(boardLayout)
