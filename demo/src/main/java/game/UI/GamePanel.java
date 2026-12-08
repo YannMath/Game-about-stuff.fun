@@ -4,8 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import org.luaj.vm2.LuaValue;
 
-import game.Main;
 import game.Logic.Convert;
+import game.Logic.IdManager;
 import game.Objects.BoardTile;
 import game.Objects.DisplayTile;
 import game.Objects.Tile;
@@ -14,6 +14,7 @@ public class GamePanel extends JPanel {
     private final JPanel BOARD_PANEL = new JPanel();
     private GridBagConstraints gbc = new GridBagConstraints();
 
+    private final IdManager tileManager = new IdManager();
     
     public GamePanel() {
         setLayout(new BorderLayout());
@@ -39,7 +40,7 @@ public class GamePanel extends JPanel {
             gbc.gridy = posY; 
             gbc.gridx = posX;
 
-            int id = posY * Main.getBoardSize_x() + posX;
+            int id = tileManager.acquireId();
 
             BOARD_PANEL.add(new BoardTile(name, price, rent, imageFileName, pos, id), gbc);
             BOARD_PANEL.revalidate();
